@@ -123,3 +123,11 @@
   ホームページ（first.html の地図・index.html の当日のご案内）と PDF は同じ内容にそろえる
 - 表彰は各ブロックの優勝と HERO賞だけ（2026-11-23 オーナー指示で準優勝をなくした）。アップ可能エリアは第3グランド（地図の札も第3グランドの下）
 - 試合数は「全チーム最低2試合」（1日目に負けたチームは1日目に2試合・2日目なし、勝ち進んだチームは1日目1試合・2日目2試合）。スタメンのルールは「大会を通して」1試合目に出なかった選手を2試合目でスタメン
+
+## トレンドのAI道具を組み込み（2026-11-30 オーナー指示「これ組み込んどいて」）
+
+- 3リポジトリ共通で、コードレビューと Web部品集の2プラグインを `.claude/settings.json` に入れた（pumps-tracker-v2 と同じ内容。直すときは3つとも同じに）
+  - `open-code-review`（Alibaba, Apache-2.0, v1.14.4）：コードの問題を自動で指摘。**委任モード**なら **別の API キー不要**（Claude 自身のモデルでレビュー）。本体 `ocr` は新設の起動時フック `.claude/hooks/session-start.sh` が版固定で入れる。「このコードをレビューして」で動く
+  - `astryx`（Meta, MIT, ベータ）：Web画面の部品集（Reactの部品150個）のエージェント向け案内。**実際に部品を描画するには React 19 以上**が必要（`npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex`）。company-website=素のHTML・kenkou=Next.js のため、新しく React 19 の画面を作るときの部品集として使う。既存の見た目の決まり（unslop・オレンジ・Zen Kaku Gothic・アイコンを入れない等）が優先
+- `ffmpeg-skill`（動画編集）は PUMPS だけに入れた（websites では動画を作らないため）
+- `Claude-BugHunter` は入れていない（よそのシステムを攻撃する用途で事業に用途がないため）
