@@ -162,3 +162,14 @@
 @media (max-width: 760px){
   .philo-sub1{ font-size: min(17px, calc((100vw - 48px) / 26.4)); letter-spacing: 0 !important; }
 }
+
+/* 2026-12-03 安部さん「大会理念の文字が小さすぎる」「1行目と2行目の文字の大きさが違う。合わせて」
+   ラベル「大会理念」は大きく太く、見出しの2行は同じ大きさ（長い2行目が幅に収まる大きさ）にそろえる */
+.philo-tag{
+  font-size: clamp(18px, 1.9vw, 26px) !important; font-weight: 900 !important; letter-spacing: .08em !important;
+  gap: 14px !important; margin-bottom: clamp(20px, 2.6vw, 32px) !important;
+}
+.philo-tag::before{ width: 40px !important; height: 3px !important; }
+.philo-h .philo-l1, .philo-h .philo-l3.philo-l3s{ font-size: clamp(30px, 8.2vw, 96px) !important; line-height: 1.2 !important; }
+.philo-h .philo-l3.philo-l3s{ margin-top: .08em !important; }
+@media (min-width: 761px){ .philo-sub, .philo-sub1{ font-size: clamp(18px, 1.9vw, 24px) !important; } }
