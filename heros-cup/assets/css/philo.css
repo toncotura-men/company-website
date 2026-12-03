@@ -134,3 +134,6 @@
 @media (prefers-reduced-motion: reduce){
   .philo-x::after, .philo-list li::after{ transition: none; }
 }
+
+/* 一番上の見出し：「何度も入れ替わり、力をあわせて戦う。」を1行に（2026-12-03 安部さん「戦うを上にして1行に」） */
+.phero h1{ max-width: none; font-size: clamp(28px, 4.6vw, 54px); }
