@@ -155,3 +155,17 @@ body .x-rules .pillars .pillar p{
 /* 4行とも薄くしない。印は言葉の途中で切らない */
 body .x-rules .pillars.has-on .pillar:not(.is-on){ opacity: 1 !important; }
 .x-rules .pillar mark.pk{ padding: 0 !important; white-space: nowrap; }
+
+/* 全ページ：見出しの上のラベルを大きく太く（2026-12-03 安部さん「大会理念の文字が小さすぎる」→「同様に、他のところもよろしく」）
+   大会について の「大会理念」と同じ形：18〜26px・太字・横の線 40×3 */
+.shead .shead-tag, .pho-tag{
+  display: flex !important; align-items: center !important; gap: 14px !important;
+  font-size: clamp(18px, 1.9vw, 26px) !important; font-weight: 900 !important; letter-spacing: .08em !important;
+  margin-bottom: clamp(16px, 2.2vw, 28px) !important;
+}
+.shead .shead-tag::before, .pho-tag::before{ content: "" !important; width: 40px !important; height: 3px !important; }
+/* ラベルの中の言葉の間を空けない（横並びの隙間が「HERO's CUP」の前後に入っていた） */
+.shead .shead-tag, .pho-tag{ display: block !important; }
+.shead .shead-tag::before, .pho-tag::before{ display: inline-block !important; vertical-align: middle; margin: -.2em 14px 0 0; }
+/* 見出しの下の説明文：見出しとの釣り合いをとって大きく */
+.shead > p:not(.shead-tag){ font-size: clamp(16px, 1.7vw, 21px) !important; line-height: 1.85 !important; }
