@@ -182,3 +182,5 @@ body .x-rules .pillars.has-on .pillar:not(.is-on){ opacity: 1 !important; }
   .shift-rows .to b{ font-size: clamp(24px, 2.2vw, 32px) !important; white-space: nowrap; }
   .shift-rows .to small{ font-size: 17px !important; line-height: 1.6 !important; }
 }
+/* 説明文の行の終わりに1〜2語だけ残らないよう、行の長さをそろえる（2026-12-03 安部さん「他の説明文も同じように改行直して」） */
+main p, .sec p, .x-sec p, .art p, .art li, .philo p{ text-wrap: pretty; }
