@@ -33,7 +33,7 @@ main p, main li, main dd, main td, main small,
 .shead h2,
 .pillar h3, .exp-card h3, .loop-card h3,
 .shift-rows .to b{
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
   font-weight: 400;
   letter-spacing: .01em;
 }
@@ -97,10 +97,10 @@ table.tbl td small{ font-size: 14px; font-weight: 500; color: var(--a-text-2); m
 }
 .game-rules .gr-item + .gr-item{ padding-left: 16px; border-left: 1px solid var(--a-line); }
 .game-rules .gr-num{
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif; font-weight: 400;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif; font-weight: 400;
   font-size: clamp(36px, 4vw, 48px); line-height: 1; color: #14275A;
 }
-.game-rules .gr-num small{ margin-left: 2px; font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif; font-size: .42em; color: #F26B21; }
+.game-rules .gr-num small{ margin-left: 2px; font-family: "Dela Gothic One", "Noto Sans JP", sans-serif; font-size: .42em; color: #F26B21; }
 .game-rules .gr-txt{ font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--a-text); }
 @media (max-width: 899px){
   .game-rules{ grid-template-columns: 1fr; }
@@ -115,10 +115,10 @@ table.tbl td small{ font-size: 14px; font-weight: 500; color: var(--a-text-2); m
 
 /* ---- 手順・目次・お問い合わせの細部（同日、英語の字間ラベルをやめた） ---- */
 .loop-card .no{
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif !important;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif !important;
   font-size: 18px !important; letter-spacing: .04em !important; color: #F26B21 !important; font-weight: 400 !important;
 }
-.rule-toc h3{ font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif; font-size: 18px; letter-spacing: .04em; color: #14275A; font-weight: 400; }
+.rule-toc h3{ font-family: "Dela Gothic One", "Noto Sans JP", sans-serif; font-size: 18px; letter-spacing: .04em; color: #14275A; font-weight: 400; }
 .rule-toc a::before{ color: #F26B21 !important; font-weight: 700; opacity: 1 !important; }
 .cc-sub{ display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--a-text-2); }
 .crumb{ font-weight: 700; }
