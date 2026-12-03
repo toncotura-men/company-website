@@ -13,7 +13,7 @@ body.x-home .x-light-zone{ --x-ink2: #1E2638; --x-ink3: #2E3442; }
 :root{ --r2-ink-3: #2E3442; --a-text-3: #2E3442; --ink-3: #2E3442; --r2-ink-2: #1E2638; --a-text-2: #1E2638; --ink-2: #1E2638; }
 main p, main li, main dd, main dt, main td, main small, main figcaption, .tl-body span, .ccard dt, figcaption, figure span{ font-weight: 500 !important; }
 .tl-body span, figcaption, .bk-day, .ccard dt, .cc-sub{ color: #2E3442 !important; }
-.shift-rows .from{ color: #2E3442 !important; }
+body:not(.x-home) .shift-rows .from{ color: #2E3442 !important; }
 
 /* 紺地の文字は白に近く */
 .phero .crumb, .phero .crumb a, .phero .crumb span{ color: rgba(255,255,255,.92) !important; }
@@ -36,3 +36,65 @@ body.x-home .x-panel-txt .d{
   font-size: 18px; font-weight: 700; line-height: 1.65; letter-spacing: .01em;
 }
 body.x-home .x-panel-txt:nth-child(even) .d{ border-top-color: #14275A; }
+
+/* ============================================================
+   全ページ見直し（2026-12-03 安部さん「他のページも変なとこないか全部見て直して」）
+   角の丸い白い箱＋ぼかし影・広すぎる余白・巨大な飾り数字をやめる
+   ============================================================ */
+
+/* トップの紺地の取り消し線の文字は白く（前の直しで紺地に濃い色が付いていた） */
+body.x-home .shift-rows .from{ color: rgba(255,255,255,.82) !important; }
+body.x-home .shift-rows .from s::after{ background: #F26B21 !important; }
+
+/* 巨大な白抜きの「16」は出さない */
+.x-teams::before{ content: none !important; display: none !important; }
+
+/* 区切りの余白：スマホで広すぎる空白を作らない */
+.sec{ padding: clamp(64px, 9vw, 120px) 0 !important; }
+@media (max-width: 760px){
+  .sec{ padding: 56px 0 !important; }
+  body.x-home .x-sec{ padding: 56px 0 !important; }
+}
+
+/* 箱の角は 2px、ぼかしの影はなし、細い線で区切る */
+.tbl-wrap, .rule-toc, .ccard, .callout, .block, .art, .bk, .bracket > *, .xg, .day-tabs, .chip, .tl-g, .art-badge, .note-box{
+  border-radius: 2px !important; box-shadow: none !important;
+}
+.tbl-wrap, .rule-toc, .ccard{ border: 1px solid #D6DAE3 !important; border-top: 3px solid #14275A !important; }
+.chip{ border-radius: 2px !important; }
+
+/* 1日の流れ：1行ずつの大きな箱をやめ、時刻・内容・場所を1本の表に */
+.timeline{ gap: 0 !important; border-top: 3px solid #14275A; }
+.tl-row{
+  grid-template-columns: 4.2em 1fr !important; gap: 4px 14px !important; align-items: start !important;
+  padding: 14px 0 !important; border: 0 !important; border-bottom: 1px solid #D6DAE3 !important;
+  border-radius: 0 !important; background: none !important; box-shadow: none !important; transform: none !important;
+}
+.tl-time{ grid-row: 1 / span 2; font-family: "Dela Gothic One", "Noto Sans JP", sans-serif !important; font-weight: 400 !important; font-size: 20px !important; color: #C2410C !important; line-height: 1.3; }
+.tl-body b{ font-size: 16px !important; }
+.tl-body span{ display: block; margin-top: 2px; font-size: 14px !important; color: #2E3442 !important; font-weight: 500 !important; }
+.tl-g{ grid-column: 2; justify-self: start; padding: 3px 10px !important; font-size: 12px !important; }
+@media (min-width: 720px){
+  .tl-row{ grid-template-columns: 5em 1fr auto !important; align-items: center !important; }
+  .tl-time{ grid-row: auto; }
+  .tl-g{ grid-column: auto; }
+}
+.day-tab{ border-radius: 2px !important; box-shadow: none !important; }
+
+/* 7つの仕掛け・手順：角丸の箱をやめ、上の線で区切る一覧に */
+.exp-card, .loop-card{
+  border: 0 !important; border-top: 2px solid #14275A !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important;
+  padding: 18px 0 22px !important;
+}
+.exp-card .n{
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif !important; font-size: 22px !important;
+  letter-spacing: .02em !important; color: #F26B21 !important; margin-bottom: 6px !important;
+}
+.exp-card h3, .loop-card h3{ margin-top: 0 !important; }
+body.x-home .exp-card, body.x-home .loop-card{ border-top-color: rgba(255,255,255,.3) !important; }
+.ftr h4{ font-family: "Noto Sans JP", sans-serif !important; font-size: 14px !important; letter-spacing: .06em !important; font-weight: 700 !important; }
+.ftr p, .ftr li, .ftr a{ color: rgba(255,255,255,.9); }
+.tl-time{ white-space: nowrap; font-size: 18px !important; }
+.tl-row{ grid-template-columns: 4.6em 1fr !important; }
+@media (min-width: 720px){ .tl-row{ grid-template-columns: 5.4em 1fr auto !important; } }
