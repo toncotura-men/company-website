@@ -37,3 +37,24 @@ body.x-home .x-panel-txt:nth-child(even)::after{ background: #fff !important; }
 .pho-day, .aw2-win{ padding-left: max(28px, calc(var(--t) * 3)); padding-right: max(28px, calc(var(--t) * 3)); }
 @media (min-width: 761px){ .pho-day, .aw2-win{ --t: 14px; } }
 .pho-day, .aw2-win, body.x-home .x-panel-txt, .haw, .haw::before{ border-radius: 0 !important; }
+
+/* ---- 枠の中は、チラシと同じく真ん中にそろえる（2026-12-03 安部さん「なんでこんな左詰めなの？」）
+   枠から中身まで、四方とも同じだけ空ける ---- */
+body.x-home .x-panel-txt{
+  align-items: center !important; justify-content: center !important; text-align: center;
+  padding: calc(var(--t) + 32px) calc(var(--t) + 24px) !important;
+}
+body.x-home .x-panel-txt .t{ display: block; width: 100%; text-align: center; transform: skewX(-6deg); }
+body.x-home .x-panel-txt .d{
+  width: 100%; max-width: 20em; margin: 20px auto 0 !important; padding-top: 0 !important;
+  border-top: 0 !important; text-align: center;
+}
+body.x-home .x-panel-txt .d::before{
+  content: ""; display: block; width: 56px; height: 4px; margin: 0 auto 16px;
+  background: #F26B21; transform: skewX(-20deg);
+}
+body.x-home .x-panel-txt:nth-child(even) .d::before{ background: #14275A; }
+.pho-day{ text-align: center; }
+.pho-day .pd-qr{ justify-content: center; text-align: left; }
+body.x-home .x-panel-txt .t{ font-size: clamp(32px, 8.4vw, 46px) !important; line-height: 1.25; text-wrap: balance; }
+body.x-home .x-panel-txt .d{ max-width: 22em; text-wrap: balance; }
