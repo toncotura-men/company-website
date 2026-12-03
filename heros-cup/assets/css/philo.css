@@ -149,3 +149,8 @@
 .philo-sub2{ margin-top: 12px; }
 /* 見出しの下の文の改行は安部さん指定の位置で、スマホでも残す（2026-12-03） */
 .philo-sub br{ display: inline !important; }
+/* 見出しの下の4行は、スマホでも1文1行（2026-12-03 安部さん「これにしてね」）。
+   一番長い行（24文字）が画面の幅に収まる大きさにする */
+@media (max-width: 760px){
+  .philo-sub1{ font-size: min(17px, calc((100vw - 48px) / 24.6)); }
+}
