@@ -1,0 +1,48 @@
+/* ============================================================
+   下のページの文字（2026-12-03 安部さん「この書体や、文字色太さダサい。今後やめてね」）
+   薄い灰色・細い本文と、ふつうの太字の見出しをやめる。
+   about・rules・first・entry・photos で最後に読む
+   ============================================================ */
+
+/* 色を濃く（灰色の段階を引き上げる） */
+:root{
+  --r2-ink: #121826;
+  --r2-ink-2: #2E3442;
+  --r2-ink-3: #5C6372;
+  --a-text-2: #2E3442;
+  --a-text-3: #5C6372;
+  --ink-2: #2E3442;
+  --ink-3: #5C6372;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --a-text-2: #E4E4EA; --a-text-3: #B4B4BC;
+    --r2-ink: #F5F5F7; --r2-ink-2: #E4E4EA; --r2-ink-3: #B4B4BC;
+    --ink-2: #E4E4EA; --ink-3: #B4B4BC;
+  }
+}
+
+/* 本文は 500 */
+main p, main li, main dd, main td, main small,
+.sec p, .sec li, .sec dd, .sec td, .sec small,
+.art p, .art li, .callout p, .callout li{
+  font-weight: 500;
+}
+
+/* 見出しはトップと同じ太い書体 */
+.shead h2,
+.pillar h3, .exp-card h3, .loop-card h3,
+.shift-rows .to b{
+  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.shead h2{ line-height: 1.32; }
+.shead p{ font-weight: 500; color: var(--a-text-2); }
+
+/* 「なぜ今」：課題 → 価値 */
+.shift-rows .from{ font-size: 15px; font-weight: 700; color: var(--r2-ink-3); letter-spacing: .04em; }
+.shift-rows .from s::after{ background: #F26B21 !important; height: 2px; }
+.shift-rows .to b{ font-size: clamp(28px, 3.4vw, 42px); line-height: 1.25; color: var(--r2-ink); }
+.shift-rows .to small{ margin-top: 6px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 500; line-height: 1.8; color: var(--r2-ink-2); }
+.shift-head span{ font-weight: 700; }
