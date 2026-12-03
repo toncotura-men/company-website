@@ -8,7 +8,7 @@
 .tbk {
   --tb-ink: #12192c; --tb-ink2: rgba(18, 25, 44, .66); --tb-line: rgba(18, 25, 44, .12);
   --tb-a: #e04f08; --tb-b: #c98a00; --tb-x: #1f5bb5;
-  --tb-num: "Anton", "Zen Kaku Gothic New", sans-serif;
+  --tb-num: "Anton", "Noto Sans JP", sans-serif;
   --stem: 12px;
   display: grid; gap: 28px; margin-top: clamp(28px, 4vw, 48px); color: var(--tb-ink);
 }

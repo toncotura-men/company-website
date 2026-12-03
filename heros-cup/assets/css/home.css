@@ -259,7 +259,7 @@ body.x-home {
   --x-o: #f2560b;
   --x-o2: #ff7a2e;
   --x-gold: #ffc83d;
-  --jp: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", sans-serif;
+  --jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", sans-serif;
 }
 .x .x-display em { color: var(--x-gold); }
 .x-orb-a { background: radial-gradient(closest-side, rgba(242, 86, 11, .45), rgba(242, 86, 11, .1) 55%, transparent 72%); }

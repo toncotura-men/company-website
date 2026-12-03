@@ -7,7 +7,7 @@
    動きは transform / opacity / clip-path だけ。動きを減らす設定では止める
    ========================================================= */
 body.x-home {
-  --disp: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  --disp: "Dela Gothic One", "Noto Sans JP", sans-serif;
   --num: "Anton", "Dela Gothic One", sans-serif;
   --x-bg: #0a1430;
   --x-bg2: #0f1c3f;

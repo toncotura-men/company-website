@@ -21,3 +21,18 @@ main p, main li, main dd, main dt, main td, main small, main figcaption, .tl-bod
 
 /* 「HERO's CUP」を途中で折らない */
 .hc{ white-space: nowrap; }
+
+/* ---- 本文の書体（2026-12-03 安部さん「説明文の書体がダサすぎる。他のとこもこの書体やめて、AIぽすぎてしらける」）
+   Zen Kaku Gothic New（細く字間の広い書体）をやめ、Noto Sans JP に。字間は詰める ---- */
+body{ font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", sans-serif; }
+body p, body li, body dd, body dt, body td, body th, body small, body figcaption, body span, body a, body b, body strong, body button{ letter-spacing: .02em; }
+
+/* トップの札：題名のすぐ下に説明。上下に離さない */
+body.x-home .x-panel-txt{ justify-content: flex-start !important; gap: 0 !important; height: auto !important; min-height: 0 !important; padding-top: 40px !important; padding-bottom: 36px !important; }
+body.x-home .x-panel-txt .t{ margin: 0; }
+body.x-home .x-panel-txt .d{
+  margin-top: 18px; padding-top: 16px; max-width: none;
+  border-top: 3px solid #F26B21;
+  font-size: 18px; font-weight: 700; line-height: 1.65; letter-spacing: .01em;
+}
+body.x-home .x-panel-txt:nth-child(even) .d{ border-top-color: #14275A; }

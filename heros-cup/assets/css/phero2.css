@@ -18,7 +18,7 @@
   margin: 0;
   padding-top: 26px;
   max-width: none;
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
   font-weight: 400;
   font-size: clamp(28px, 5vw, 60px);
   line-height: 1.32;

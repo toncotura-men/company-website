@@ -31,7 +31,7 @@
 .aw2-win p{ margin: 0; }
 .aw2-h{
   display: inline-block;
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
   font-size: clamp(60px, 11vw, 112px); line-height: 1.1; letter-spacing: .04em;
   color: #14275A; transform: skewX(-8deg);
   text-shadow: 4px 4px 0 #F26B21;
@@ -39,7 +39,7 @@
 .aw2-blocks{
   display: flex; justify-content: center; gap: 0;
   margin-top: 18px !important;
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
   font-size: clamp(18px, 2vw, 22px); color: #14275A;
 }
 .aw2-blocks span + span::before{ content: "・"; color: #F26B21; margin: 0 .3em; }
@@ -92,7 +92,7 @@
 .aw-kicker::after{ transform: scaleX(-1); }
 .aw-name{
   margin-top: 10px !important;
-  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
   font-size: clamp(60px, 12vw, 120px); line-height: 1.1; letter-spacing: .02em;
   background: linear-gradient(180deg, #FFF3D6 0%, #FFD08A 38%, #F7A23B 62%, #F26B21 100%);
   -webkit-background-clip: text; background-clip: text;
