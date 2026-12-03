@@ -98,3 +98,20 @@ body.x-home .exp-card, body.x-home .loop-card{ border-top-color: rgba(255,255,25
 .tl-time{ white-space: nowrap; font-size: 18px !important; }
 .tl-row{ grid-template-columns: 4.6em 1fr !important; }
 @media (min-width: 720px){ .tl-row{ grid-template-columns: 5.4em 1fr auto !important; } }
+
+/* トップ「大切にする、4つのこと。」の札（2026-12-03 安部さん「左右に文字と数字が窮屈すぎる」）
+   紺の板の内側に左右の余白をとり、番号は板の内側に収める（はみ出して切れない）。番号の分だけ右を空ける */
+body .x-rules .pillars .pillar{ padding: 30px 112px 30px 22px !important; }
+body .x-rules .pillars .pillar::after{ inset: 0 !important; }
+body .x-rules .pillars .pillar.is-on h3, body .x-rules .pillars .pillar.is-on p{ transform: none !important; }
+body .x-rules .pillars .pillar.is-on h3{ transform: skewX(-6deg) !important; }
+.x-rules .pl-n{ right: 22px !important; font-size: clamp(52px, 15vw, 76px) !important; }
+.x-rules .pillar h3{ font-size: clamp(22px, 6.2vw, 52px) !important; }
+@media (min-width: 900px){
+  body .x-rules .pillars .pillar{ padding: 40px clamp(200px, 18vw, 270px) 40px 36px !important; }
+  .x-rules .pl-n{ right: 36px !important; font-size: clamp(96px, 10vw, 140px) !important; }
+}
+@media (max-width: 899px){
+  body .x-rules .pillars .pillar{ padding: 28px 88px 28px 20px !important; }
+  .x-rules .pl-n{ right: 18px !important; font-size: 50px !important; }
+}
