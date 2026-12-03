@@ -83,5 +83,45 @@ table.tbl td small{ font-size: 14px; font-weight: 500; color: var(--a-text-2); m
 
 /* 2行に決めた見出し：スマホでも1行目が折れないよう、画面幅に合わせて字を縮める（2026-12-03 安部さん「子どもので改行せず、2行にして」） */
 @media (max-width: 760px){
-  .shead h2.h2-2l{ font-size: min(34px, calc((100vw - 48px) / 13.4)); max-width: none; }
+  .shead h2.h2-2l{ font-size: min(34px, calc((100vw - 48px) / 11.6)); max-width: none; }
 }
+
+/* ---- 大会ルールの要点：枠・英語ラベルをやめ、数字と説明を1本の帯に（2026-12-03 安部さん「いかにもAIっぽい枠とか余白はやめて。オレンジの文字の配置も意味わからん。ザAIやん」） ---- */
+.game-rules{
+  gap: 0; margin-top: 28px;
+  border-top: 4px solid #14275A; border-bottom: 1px solid var(--a-line);
+}
+.game-rules .gr-item{
+  gap: 6px; padding: 18px 16px 18px 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.game-rules .gr-item + .gr-item{ padding-left: 16px; border-left: 1px solid var(--a-line); }
+.game-rules .gr-num{
+  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif; font-weight: 400;
+  font-size: clamp(36px, 4vw, 48px); line-height: 1; color: #14275A;
+}
+.game-rules .gr-num small{ margin-left: 2px; font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif; font-size: .42em; color: #F26B21; }
+.game-rules .gr-txt{ font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--a-text); }
+@media (max-width: 899px){
+  .game-rules{ grid-template-columns: 1fr; }
+  .game-rules .gr-item, .game-rules .gr-item + .gr-item{
+    display: grid; grid-template-columns: 6.2em 1fr; align-items: center; gap: 12px;
+    padding: 12px 0; border-left: 0; border-top: 1px solid var(--a-line);
+  }
+  .game-rules .gr-item:first-child{ border-top: 0; }
+  .game-rules .gr-num{ font-size: 34px; }
+  .game-rules .gr-txt{ font-size: 16px; }
+}
+
+/* ---- 手順・目次・お問い合わせの細部（同日、英語の字間ラベルをやめた） ---- */
+.loop-card .no{
+  font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif !important;
+  font-size: 18px !important; letter-spacing: .04em !important; color: #F26B21 !important; font-weight: 400 !important;
+}
+.rule-toc h3{ font-family: "Dela Gothic One", "Zen Kaku Gothic New", sans-serif; font-size: 18px; letter-spacing: .04em; color: #14275A; font-weight: 400; }
+.rule-toc a::before{ color: #F26B21 !important; font-weight: 700; opacity: 1 !important; }
+.cc-sub{ display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--a-text-2); }
+.crumb{ font-weight: 700; }
+.game-rules .gr-num small{ font-size: .5em; margin-left: 4px; }
+/* 見出しの上の大きな英語の飾り文字（WHY NOW など）は出さない（2026-12-03） */
+.shead .shead-en{ display: none !important; }
