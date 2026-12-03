@@ -134,3 +134,13 @@
 @media (prefers-reduced-motion: reduce){
   .philo-x::after, .philo-list li::after{ transition: none; }
 }
+
+/* 理念を「「なぜ動くか」を、自分で考えられる人に。」に（2026-12-03 安部さん「野球を通じて、自ら動く理由を考えられる人を育てたい」「②で」）
+   2行目は10文字あるので、スマホの幅に1行で収まる大きさにする */
+.philo-l3.philo-l3s{ font-size: clamp(30px, 8.2vw, 96px); margin-top: .18em; }
+.philo-sub{
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  font-size: clamp(16px, 1.7vw, 20px); font-weight: 700; line-height: 1.8;
+  color: var(--a-text);
+}
+@media (max-width: 760px){ .philo-sub br{ display: none; } }
