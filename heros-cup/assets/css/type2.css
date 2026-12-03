@@ -46,3 +46,37 @@ main p, main li, main dd, main td, main small,
 .shift-rows .to b{ font-size: clamp(28px, 3.4vw, 42px); line-height: 1.25; color: var(--r2-ink); }
 .shift-rows .to small{ margin-top: 6px; font-size: clamp(16px, 1.5vw, 18px); font-weight: 500; line-height: 1.8; color: var(--r2-ink-2); }
 .shift-head span{ font-weight: 700; }
+
+/* ---- 表（会場・要項など）：無駄な余白を詰める（2026-12-03 安部さん「この無駄な余白を詰めたら…ダサすぎるよ」） ---- */
+table.tbl{ min-width: 0; font-size: 16px; }
+table.tbl th, table.tbl td{ padding: 14px 18px; line-height: 1.7; }
+table.tbl tbody th{
+  width: 1%; white-space: nowrap; padding-right: 28px;
+  font-size: 15px; font-weight: 700; letter-spacing: .04em;
+  color: #C2410C; background: #FFF4EC;
+}
+table.tbl td{ font-weight: 500; color: var(--a-text); }
+table.tbl td small{ font-size: 14px; font-weight: 500; color: var(--a-text-2); margin-top: 2px; line-height: 1.6; }
+
+/* スマホ：項目名を上に小さく、中身をその下に。横の空きを作らない */
+@media (max-width: 760px){
+  .tbl-wrap{ overflow: visible; }
+  table.tbl, table.tbl tbody, table.tbl tr, table.tbl th, table.tbl td{ display: block; width: auto; }
+  table.tbl thead{ display: none; }
+  table.tbl tr{ padding: 12px 16px 13px; border-bottom: 1px solid var(--line); }
+  table.tbl tbody tr:last-child{ border-bottom: 0; }
+  table.tbl th, table.tbl td{ padding: 0; border: 0 !important; }
+  table.tbl tbody th{
+    background: none; width: auto; padding: 0; white-space: normal;
+    font-size: 13px; letter-spacing: .06em; line-height: 1.5;
+    display: flex; align-items: center; gap: 8px;
+  }
+  table.tbl tbody th::before{ content: ""; width: 10px; height: 3px; background: #F26B21; flex-shrink: 0; }
+  table.tbl td{ margin-top: 3px; font-size: 16px; line-height: 1.65; }
+}
+@media (prefers-color-scheme: dark){
+  table.tbl tbody th{ color: #FF9A55; background: rgba(242,107,33,.1); }
+}
+@media (prefers-color-scheme: dark) and (max-width: 760px){
+  table.tbl tbody th{ background: none; }
+}
