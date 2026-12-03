@@ -19,13 +19,6 @@ body.x-home {
 .x [data-split] { white-space: normal; }
 
 /* ---------- ヒーロー：切れ目から飛び込む見出し＋残像 ---------- */
-.x-speed {
-  position: absolute; inset: -20% -10%; opacity: .5;
-  background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255, 200, 61, .07) 46px 48px, transparent 48px 120px, rgba(255, 255, 255, .05) 120px 121px);
-  animation: x-speed 1.6s linear infinite;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-}
-@keyframes x-speed { to { transform: translate3d(-240px, 0, 0); } }
 .hero-t { position: relative; }
 .x-hero .x-display, .hero-echo {
   font-family: var(--disp); font-size: clamp(68px, 11vw, 168px); line-height: 1.04; letter-spacing: -.01em;
@@ -143,7 +136,7 @@ body.x-home {
 
 /* ---------- 動きを減らす設定 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .x-speed, .fx-ready .hero-echo, .tm li { animation: none !important; }
+  .fx-ready .hero-echo, .tm li { animation: none !important; }
   .hero-echo { opacity: 1; }
 }
 .fx-reduce .x-hero .fx-ch > span { opacity: 1 !important; clip-path: none !important; }
