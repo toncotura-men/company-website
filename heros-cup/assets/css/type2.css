@@ -80,3 +80,8 @@ table.tbl td small{ font-size: 14px; font-weight: 500; color: var(--a-text-2); m
 @media (prefers-color-scheme: dark) and (max-width: 760px){
   table.tbl tbody th{ background: none; }
 }
+
+/* 2行に決めた見出し：スマホでも1行目が折れないよう、画面幅に合わせて字を縮める（2026-12-03 安部さん「子どもので改行せず、2行にして」） */
+@media (max-width: 760px){
+  .shead h2.h2-2l{ font-size: min(34px, calc((100vw - 48px) / 13.4)); max-width: none; }
+}
