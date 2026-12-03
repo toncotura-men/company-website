@@ -121,3 +121,8 @@
 
 .aw2-row .aw-name{ white-space: nowrap; font-size: clamp(56px, 7vw, 96px); }
 .aw2-row .aw2-win{ background: #fff !important; }
+
+/* 「勝敗とは無関係」を札の真ん中に（2026-12-03 安部さん「勝敗とは無関係も真ん中やろ」）
+   縦並びの中で横いっぱいに伸びて左に寄っていたので、中身の幅にして真ん中に置く。字の間も詰める */
+.aw-kicker{ align-self: center; justify-content: center; letter-spacing: .08em; }
+.aw-kicker::before, .aw-kicker::after{ flex: none; }
