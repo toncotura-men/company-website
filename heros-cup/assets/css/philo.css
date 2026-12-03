@@ -147,3 +147,5 @@
 /* 見出しの下の文は2段落（2026-12-03 安部さん決定の文）。文の幅を読みやすく */
 .philo-sub{ max-width: 38em; }
 .philo-sub2{ margin-top: 12px; }
+/* 見出しの下の文の改行は安部さん指定の位置で、スマホでも残す（2026-12-03） */
+.philo-sub br{ display: inline !important; }
