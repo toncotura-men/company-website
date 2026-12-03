@@ -1,0 +1,29 @@
+/* ============================================================
+   トップ：「人生に残る、1日をつくる。」の横に流れる札
+   2026-12-03 安部さん「背景の色と枠の中の色が一緒。枠の丸みは THE AI だからやめて。ダサすぎる」
+   紺の背景の上に紺の札を置かない。白とオレンジの札を交互に、角はほぼ四角、上にチラシの斜めの帯
+   ============================================================ */
+body.x-home .x-panel-txt{
+  border-radius: 3px; border: 0; box-shadow: 0 24px 48px -28px rgba(0,0,0,.6);
+  background: #fff; color: #14275A;
+  overflow: hidden;
+}
+body.x-home .x-panel-txt::before{
+  content: ""; inset: 0 0 auto 0; height: 12px; z-index: 1;
+  background:
+    linear-gradient(#14275A, #14275A) left / 52% 100% no-repeat,
+    linear-gradient(#F26B21, #F26B21) right / 44% 100% no-repeat;
+  -webkit-mask: linear-gradient(115deg, #000 51%, transparent 51.1%, transparent 55%, #000 55.1%);
+          mask: linear-gradient(115deg, #000 51%, transparent 51.1%, transparent 55%, #000 55.1%);
+}
+body.x-home .x-panel-txt .t{ color: #14275A; text-shadow: 3px 3px 0 #F26B21; }
+body.x-home .x-panel-txt .d{ color: #1E2638; font-weight: 700; }
+
+body.x-home .x-panel-txt:nth-child(even){ background: #F26B21; color: #fff; }
+body.x-home .x-panel-txt:nth-child(even)::before{
+  background:
+    linear-gradient(#14275A, #14275A) left / 52% 100% no-repeat,
+    linear-gradient(#fff, #fff) right / 44% 100% no-repeat;
+}
+body.x-home .x-panel-txt:nth-child(even) .t{ color: #fff; text-shadow: 3px 3px 0 #14275A; }
+body.x-home .x-panel-txt:nth-child(even) .d{ color: #fff; }
