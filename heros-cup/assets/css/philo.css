@@ -144,3 +144,6 @@
   color: var(--a-text);
 }
 @media (max-width: 760px){ .philo-sub br{ display: none; } }
+/* 見出しの下の文は2段落（2026-12-03 安部さん決定の文）。文の幅を読みやすく */
+.philo-sub{ max-width: 38em; }
+.philo-sub2{ margin-top: 12px; }
