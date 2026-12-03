@@ -1,0 +1,23 @@
+/* ============================================================
+   灰色の文字をやめる（全ページ・最後に読む）
+   2026-12-03 安部さん「このグレーの文字やめて、いかにもAIっぽい。すべてのページで」
+   本文は白地なら濃い紺、紺地なら白。薄くしたい時も 0.9 より下げない
+   ============================================================ */
+/* トップ：紺地 */
+body.x-home{ --x-ink2: rgba(244, 242, 238, .94); --x-ink3: rgba(244, 242, 238, .86); }
+/* トップ：白地 */
+body.x-home .x-light-zone{ --x-ink2: #1E2638; --x-ink3: #2E3442; }
+.qa p, .x-p, .x-note, .x-panel .d, .x-plan-d, .x-stats p > span{ font-weight: 500; }
+
+/* 下のページ */
+:root{ --r2-ink-3: #2E3442; --a-text-3: #2E3442; --ink-3: #2E3442; --r2-ink-2: #1E2638; --a-text-2: #1E2638; --ink-2: #1E2638; }
+main p, main li, main dd, main dt, main td, main small, main figcaption, .tl-body span, .ccard dt, figcaption, figure span{ font-weight: 500 !important; }
+.tl-body span, figcaption, .bk-day, .ccard dt, .cc-sub{ color: #2E3442 !important; }
+.shift-rows .from{ color: #2E3442 !important; }
+
+/* 紺地の文字は白に近く */
+.phero .crumb, .phero .crumb a, .phero .crumb span{ color: rgba(255,255,255,.92) !important; }
+.cta p, .rep p, .rep .role, .rep-pull, .haw .aw-sys-d{ color: rgba(255,255,255,.95) !important; font-weight: 500; }
+
+/* 「HERO's CUP」を途中で折らない */
+.hc{ white-space: nowrap; }
