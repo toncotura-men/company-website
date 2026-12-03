@@ -169,3 +169,16 @@ body .x-rules .pillars.has-on .pillar:not(.is-on){ opacity: 1 !important; }
 .shead .shead-tag::before, .pho-tag::before{ display: inline-block !important; vertical-align: middle; margin: -.2em 14px 0 0; }
 /* 見出しの下の説明文：見出しとの釣り合いをとって大きく */
 .shead > p:not(.shead-tag){ font-size: clamp(16px, 1.7vw, 21px) !important; line-height: 1.85 !important; }
+
+/* 「課題 → 価値」の表（2026-12-03 安部さん「無駄なスペースが多い。パソコンで1つの画面に映るのが大きすぎて目が疲れる」）
+   パソコンでは1行を低く、左の列は課題の長さ分だけ、価値の見出しと説明は横に並べる。左の課題は読める大きさに */
+@media (min-width: 720px){
+  .shift{ max-width: 1120px; }
+  .shift-head, .shift-rows li{ grid-template-columns: 13em 56px minmax(0, 1fr) !important; gap: 0 28px !important; }
+  .shift-head{ padding-bottom: 14px !important; }
+  .shift-rows li{ padding: 18px 4px !important; align-items: center !important; }
+  .shift-rows .from{ font-size: 19px !important; }
+  .shift-rows .to{ grid-template-columns: auto minmax(0, 1fr) !important; align-items: baseline !important; gap: 4px 28px !important; }
+  .shift-rows .to b{ font-size: clamp(24px, 2.2vw, 32px) !important; white-space: nowrap; }
+  .shift-rows .to small{ font-size: 17px !important; line-height: 1.6 !important; }
+}
