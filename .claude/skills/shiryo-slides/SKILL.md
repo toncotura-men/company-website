@@ -106,7 +106,7 @@ AskUserQuestion ツールが無い環境では、同じ 3 問をテキストで 
 
 1. `workflows/<mode>.md`（1 本だけ）
    - **常に**：`workflows/speaker-notes.md`（発表者メモの型。全モード必須）
-   - PowerPoint で作るとき：`workflows/pptx.md`
+   - PowerPoint で作るとき：`workflows/pptx.md`（渡す前に同じファイルの「渡す前の点検表」を全部確かめる）
 2. `core/rules.md` — 全テーマ共通の禁止事項・整列・preflight
 3. `themes/theme-<x>.md` — 選んだテーマ
 4. `styles/style-<style>.md` — 選んだスタイル（**スタイルの規定はこのファイルが正本**）
