@@ -76,6 +76,8 @@ def ghost(s, num, x=900, y=-6):
 
 def head(s, no, label, q, x=M, w=1104, dark=False):
     lab = ACC_ON_DARK if dark else ACCD
+    n = len(q) if isinstance(q, list) else 1
+    rect(s, x - 24, 70, 6, 38 + (n - 1) * 42, ACC_ON_DARK if dark else ACC, r=0)  # 見出しの強調の縦線
     K(s, x, 64, w, 50, q, 30, ONDARK if dark else INK)
 
 # ── 1 表紙
@@ -135,6 +137,7 @@ line(s, M, 440, 480 - M, 440, DARK2, 1)
 T(s, M, 332, 380, 32, "元 広島東洋カープ 内野手", 22, ONDARK)
 T(s, M, 372, 380, 32, "PUMPS 野球スクール 代表", 22, ONDARK)
 T(s, M, 476, 360, 100, ["「広島から、台湾の", "子どもたちの力になりたい。」"], 22, ONDARK, ls=1.6)
+rect(s, 536, 70, 6, 38, ACC, r=0)
 K(s, 560, 64, 640, 50, "子どもたちは、元プロの安部が預かります。", 30, INK)
 rows = [("指導", "安部が直接指導します", "留学生の毎日の練習も、直接見ます"),
         ("スクール", "PUMPS 野球スクール", "広島の小学生・中学生と一緒に練習します"),
