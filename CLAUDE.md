@@ -61,7 +61,7 @@
 
 ## 見た目の仕上げ unslop（2026-11-11 オーナー指示）
 
-- ホームページ・LP・アプリ・サイト・画面を作る／直すときは、**必ず `.claude/skills/unslop/` を使う**（github.com/heydamir/unslop、CC-BY-4.0、作者 Damir Sokolovsky、改変なし）。
+- ホームページ・LP・アプリ・サイト・画面を作る／直すときは、**必ず `.claude/skills/unslop/` を使う**（github.com/heydamir/unslop、CC-BY-4.0、作者 Damir Sokolovsky、改変なし。2026-12-05 に最新版 8091f22 へ更新：日本語の画面の決まり `references/cjk.md` が増えた。安部さんの決まり（書体など）が優先）。
   AIっぽい見た目の点検（`references/signs.md`）と、余白→色→アイコン→文言→文字→配置→細部→絵→動き の9段の仕上げを通してから渡す
 - メッセージ送信時のフック `.claude/hooks/unslop.sh`（`.claude/settings.json` で登録）が、該当する依頼を見つけて知らせる
 - このメモのオーナーの決まり（日本語・書体・角の丸み・ボタン・改行・オレンジ・アイコンを入れない など）が unslop より優先。unslop の「方向性を確認して止まる」は行わず、1回目から仕上げて出す
