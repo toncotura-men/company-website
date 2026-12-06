@@ -130,13 +130,10 @@ html.js .frame.up:not(.in)::after { transform: translate(20px, 20px); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
 .ph-big img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 62%; }
 .ph-big figcaption { margin-top: 20px; }
-.when { display: flex; align-items: center; gap: 18px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 900; line-height: 1.4; }
-.when .y { font: 400 clamp(80px, 9vw, 132px)/.9 var(--num); color: var(--acc); }
-.spec { width: 100%; margin: 28px 0 32px; border-collapse: collapse; border-top: 3px solid var(--ink); }
+.spec { width: 100%; margin: 0 0 32px; border-collapse: collapse; border-top: 3px solid var(--ink); }
 .spec th, .spec td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
 .spec th { width: 1%; padding-right: 28px; white-space: nowrap; font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .spec td { font-size: 19px; font-weight: 700; line-height: 1.5; }
-.spec .big { font: 400 46px/1 var(--num); color: var(--acc); margin-right: 4px; }
 
 /* ---------- 安部さん ---------- */
 .coach { padding-block: clamp(40px, 6vw, 96px) clamp(72px, 9vw, 140px); }
@@ -153,43 +150,35 @@ html.js .frame.up:not(.in)::after { transform: translate(20px, 20px); }
 
 /* ---------- 体験：営隊パスポートに5つのスタンプ ---------- */
 .pass-sec { padding-block: clamp(72px, 9vw, 140px); background: var(--sand); }
-.pass-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: clamp(32px, 4vw, 56px); }
+.pass-head { display: grid; gap: 16px; margin-bottom: clamp(32px, 4vw, 56px); }
 .pass-lead { font-size: 18px; font-weight: 700; }
-.passport { counter-reset: st; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-rows: 1fr auto;
-  background: #fffdf9; box-shadow: 0 1px 0 rgba(20, 24, 38, .08), 0 18px 40px -24px rgba(20, 24, 38, .35); }
-.pp-cover { grid-column: 1; grid-row: 1; padding: 32px 28px 8px; background: var(--navy); color: #fff; }
-.pp-cover img { height: 22px; width: auto; }
-.pp-title { margin-top: 40px; font: 400 34px/1.3 var(--disp); }
-.pp-sub { margin-top: 10px; font-size: 15px; font-weight: 700; color: rgba(255, 255, 255, .92); }
-.pp-count { grid-column: 1; grid-row: 2; padding: 8px 28px 32px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 700; }
-.pp-count .cnt::after { content: counter(st); display: block; font: 400 88px/1 var(--num); color: var(--acc-2); }
-.pp-count .cnt { display: inline-block; vertical-align: bottom; margin: 0 10px 0 16px; }
-.pp-count .of { font: 400 32px/1 var(--num); }
-.pp-page { grid-column: 2; grid-row: 1; list-style: none; padding: clamp(20px, 3vw, 36px); margin: 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
-  background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(20, 24, 38, .05) 31px 32px); }
-.slot { position: relative; }
+/* 5つのこと：1行に1つ。右の枠を押すと朱色の判が押される。5つそろうと仮申込みのボタン（CSS だけ） */
+.passport { max-width: 1000px; border-top: 4px solid var(--navy); }
+.pp-page { list-style: none; margin: 0; padding: 0; }
+.slot { position: relative; border-bottom: 1px solid rgba(20, 24, 38, .22); }
 .slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.slot input:checked { counter-increment: st; }
-.slot label { display: flex; flex-direction: column; gap: 12px; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.s-ink { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 2px dashed rgba(20, 24, 38, .25); background: #fff; transition: border-color .2s ease; }
-.slot label:hover .s-ink { border-color: var(--ink); }
-.s-w { font: 400 clamp(22px, 2.2vw, 30px)/1 var(--disp); color: rgba(20, 24, 38, .14); writing-mode: vertical-rl; letter-spacing: .1em; }
-.s-d { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 400 10px/1 var(--num); letter-spacing: .08em; color: rgba(20, 24, 38, .2); }
-.slot input:checked + label .s-ink { border: 4px double var(--red); background: #fff; animation: stamp .42s cubic-bezier(.3, 1.4, .5, 1) both; rotate: -8deg; }
-.slot:nth-child(even) input:checked + label .s-ink { rotate: 6deg; }
-.slot input:checked + label .s-w { color: var(--red); }
-.slot input:checked + label .s-d { color: var(--red); }
+.slot label { display: grid; grid-template-columns: 48px minmax(0, 1fr) 96px; align-items: center; gap: 0 clamp(16px, 3vw, 40px);
+  padding: 16px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.s-n { font: 400 44px/1 var(--num); color: var(--acc); }
+.s-tx { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: baseline; gap: 6px 32px; }
+.s-t { font: 400 clamp(20px, 1.7vw, 24px)/1.4 var(--disp); }
+.s-p { font-size: 17px; font-weight: 700; line-height: 1.65; }
+.s-ink { position: relative; display: grid; place-items: center; width: 96px; height: 96px; border: 2px solid var(--navy); background: #fffdf9;
+  transition: background-color .2s ease; }
+.s-hint { font-size: 16px; font-weight: 900; color: var(--navy); }
+.slot label:hover .s-ink { background: #fff; }
+.s-w, .s-d { display: none; }
+.slot input:checked + label .s-ink { border: 4px double var(--red); background: transparent; rotate: -7deg; animation: stamp .42s cubic-bezier(.3, 1.4, .5, 1) both; }
+.slot:nth-child(even) input:checked + label .s-ink { rotate: 5deg; }
+.slot input:checked + label .s-hint { display: none; }
+.slot input:checked + label .s-w { display: block; font: 400 28px/1.05 var(--disp); color: var(--red); writing-mode: vertical-rl; letter-spacing: .04em; margin-bottom: 12px; }
+.slot input:checked + label .s-d { display: block; position: absolute; bottom: 7px; left: 0; right: 0; text-align: center; font: 400 11px/1 var(--num); letter-spacing: .06em; color: var(--red); }
 .slot input:focus-visible + label .s-ink { outline: 2px solid var(--acc); outline-offset: 4px; }
-@keyframes stamp { 0% { transform: scale(1.7); opacity: 0; } 60% { transform: scale(.94); opacity: 1; } 100% { transform: scale(1); } }
-.s-t { display: flex; gap: 8px; font-size: 16px; font-weight: 900; line-height: 1.45; }
-.s-n { font-family: var(--num); font-weight: 400; color: var(--acc); }
-.s-p { font-size: 14px; font-weight: 700; line-height: 1.6; color: var(--ink-2); opacity: .0; translate: 0 6px; transition: opacity .4s var(--ease), translate .4s var(--ease); }
-.slot input:checked + label .s-p, html:not(.js) .s-p { opacity: 1; translate: 0 0; }
-.pp-done { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
-  padding: 0 clamp(20px, 3vw, 36px) 32px; opacity: .0; pointer-events: none; transition: opacity .5s var(--ease); }
-.pp-done p { font: 400 clamp(20px, 2vw, 26px)/1.5 var(--disp); }
-.passport:not(:has(.slot input:not(:checked))) .pp-done { opacity: 1; pointer-events: auto; }
+@keyframes stamp { 0% { transform: scale(1.6); opacity: 0; } 60% { transform: scale(.94); opacity: 1; } 100% { transform: scale(1); } }
+.pp-done { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; padding-top: 32px; }
+.pp-done p { font: 400 clamp(22px, 2.2vw, 28px)/1.5 var(--disp); }
+.passport:not(:has(.slot input:not(:checked))) .pp-done { display: flex; animation: rise .5s var(--ease) both; }
+@keyframes rise { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 
 /* ---------- カープの観客席：スクロールで少し寄る ---------- */
 .wide { background: var(--navy); color: #fff; }
@@ -275,13 +264,7 @@ html.js .o-table:not(.in) .o-row::after { transform: scaleX(0); }
 @media (max-width: 960px) {
   .hero-grid, .coach-grid, .two { grid-template-columns: 1fr; }
   .coach-ph { max-width: 440px; }
-  .passport { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; }
-  .pp-cover { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 16px; padding-bottom: 20px; }
-  .pp-cover img { grid-column: 1 / -1; }
-  .pp-title { margin-top: 20px; }
-  .pp-count { grid-row: 2; padding-top: 0; }
-  .pp-page { grid-column: 1; grid-row: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pp-done { grid-column: 1; grid-row: 4; }
+  .s-tx { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .head-in { height: 56px; }
@@ -293,7 +276,13 @@ html.js .o-table:not(.in) .o-row::after { transform: scaleX(0); }
   .o-title { max-width: none; right: var(--pad); bottom: 28px; }
   .o-title h1 { font-size: clamp(36px, 11vw, 50px); }
   .band { transform: rotate(-3deg); }
-  .pp-page { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+  .slot label { grid-template-columns: 30px minmax(0, 1fr) 76px; gap: 0 12px; padding: 18px 0; }
+  .s-n { font-size: 32px; align-self: start; }
+  .s-t { font-size: 20px; }
+  .s-p { font-size: 16px; }
+  .s-ink { width: 76px; height: 76px; }
+  .slot input:checked + label .s-w { font-size: 22px; }
+  .slot input:checked + label .s-d { font-size: 9px; bottom: 5px; }
   .o-row { grid-template-columns: 1fr; gap: 2px; }
   .form { grid-template-columns: 1fr; }
   .frame::before, .frame::after { border-width: 7px; }
