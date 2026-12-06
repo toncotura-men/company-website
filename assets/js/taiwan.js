@@ -1,15 +1,10 @@
 /* 台湾 短期キャンプのページ（taiwan.html）の動き
-   2026-12-06 作り直し。動きはすべて「視差効果を減らす」の設定では止まる
+   2026-12-06 2回目の作り直し（安部さん「AI感満載だ。やめて」）で、動きは最小限にした
    ・中国語／日本語の切り替え（端末に pumps_tw_lang。最初の表示は head の小さなスクリプトで決める）
-   ・上の帯：下へ進むと白地で低くなる。台北→廣島の線が読んだ量だけ伸びる
-   ・見出しが1文字ずつ下から／画面に入ったら浮く／写真が幕のように出る
-   ・広島で得られる5つ：画面の真ん中を通る行だけ濃くなり、左の大きな数字が回る
-   ・カープの写真：スクロールでゆっくり寄る／地図：スクロールで道すじが台北から広島へ伸びる
-   ・よくある質問：開け閉め
+   ・画面に入ったら少し浮いて出る（1回だけ）／よくある質問の開け閉め
    ・仮申込み：入力をメールの本文に入れて、メールの画面を開く（送り先 info@haki-pro.com） */
 (function () {
   var html = document.documentElement;
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* 言葉 */
   var langBtns = document.querySelectorAll(".lang button");
@@ -29,45 +24,18 @@
     });
   });
 
-  /* 見出しを1文字ずつに分ける（読み上げは元の文のまま） */
-  document.querySelectorAll(".split > span").forEach(function (box) {
-    box.setAttribute("aria-label", box.textContent.replace(/​/g, ""));
-    var i = 0;
-    (function walk(node) {
-      Array.from(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          Array.from(n.textContent.replace(/​/g, "")).forEach(function (c) {
-            var s = document.createElement("span");
-            s.className = "ch"; s.setAttribute("aria-hidden", "true");
-            s.style.setProperty("--i", i++); s.textContent = c;
-            frag.appendChild(s);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    })(box);
-  });
-
-  /* 画面に入ったら */
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -10% 0px" });
-  document.querySelectorAll(".rise, .reveal").forEach(function (el) { io.observe(el); });
-
-  /* 5つ：真ん中を通る行 */
-  var items = Array.from(document.querySelectorAll(".g-item"));
-  var wheel = document.querySelector(".counter .now span");
-  function setOn(el) {
-    items.forEach(function (x) { x.classList.toggle("on", x === el); });
-    if (wheel) wheel.style.transform = "translateY(" + (-(+el.dataset.n - 1) * 1) + "em)";
-  }
-  if (items.length) {
-    setOn(items[0]);
-    var io2 = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) setOn(e.target); });
-    }, { rootMargin: "-48% 0px -48% 0px" });
-    items.forEach(function (el) { io2.observe(el); });
+  /* 画面に入ったら少し浮いて出る（1回だけ） */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".up").forEach(function (el) {
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      if (el.classList.contains("g-item")) el.style.setProperty("--k", sib);
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".up").forEach(function (el) { el.classList.add("in"); });
   }
 
   /* よくある質問 */
@@ -78,48 +46,6 @@
       b.setAttribute("aria-expanded", String(open));
     });
   });
-
-  /* スクロールに合わせて動く物 */
-  var head = document.getElementById("head");
-  var trip = head.querySelector(".trip");
-  var wide = document.querySelector(".wide");
-  var wideImg = wide && wide.querySelector("img");
-  var mapSec = document.getElementById("trip");
-  var map = mapSec && mapSec.querySelector(".map");
-  var count = document.querySelector("[data-count]");
-  var counted = false;
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-  function onScroll() {
-    var y = scrollY, vh = innerHeight;
-    head.classList.toggle("scrolled", y > 40);
-    trip.style.setProperty("--p", clamp(y / (document.documentElement.scrollHeight - vh)).toFixed(4));
-    if (reduce) return;
-    if (wide) {
-      var r = wide.getBoundingClientRect();
-      var t = clamp((vh - r.top) / (vh + r.height));
-      wideImg.style.scale = (1.12 - t * .12).toFixed(4);
-    }
-    if (map) {
-      var m = map.getBoundingClientRect();
-      var p = clamp((vh * .85 - m.top) / (m.height * .9));
-      map.style.setProperty("--draw", (1 - p).toFixed(4));
-      map.classList.toggle("arrived", p > .98);
-      if (count && !counted && p > .2) { counted = true; countUp(count); }
-    }
-  }
-  function countUp(el) {
-    var to = +el.dataset.count, t0 = performance.now();
-    (function step(t) {
-      var k = clamp((t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(to * e);
-      if (k < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-  if (reduce && map) { map.classList.add("arrived"); }
-  var ticking = false;
-  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); } }, { passive: true });
-  addEventListener("resize", onScroll);
-  onScroll();
 
   /* 仮申込み */
   var form = document.getElementById("tw-form");
