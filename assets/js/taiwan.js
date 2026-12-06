@@ -1,7 +1,10 @@
-/* 台湾 短期キャンプのページ（taiwan.html）の動き
-   2026-12-06 2回目の作り直し（安部さん「AI感満載だ。やめて」）で、動きは最小限にした
+/* 台湾 短期キャンプのページ（taiwan.html）の動き（2026-12-06 3回目の作り直し）
    ・中国語／日本語の切り替え（端末に pumps_tw_lang。最初の表示は head の小さなスクリプトで決める）
-   ・画面に入ったら少し浮いて出る（1回だけ）／よくある質問の開け閉め
+   ・始まり：スクロールに合わせて、台北から投げたボールが回りながら広島へ飛ぶ。着いたら見出し
+   ・上の帯：始まりを過ぎたら紙の色にして申込みボタンを出す
+   ・カープの写真：スクロールで少し寄る／概要の表：線が左から引かれる
+   ・画面に入ったら浮いて出る／よくある質問の開け閉め
+   ・スタンプは CSS だけで動く（押した数も CSS が数える）
    ・仮申込み：入力をメールの本文に入れて、メールの画面を開く（送り先 info@haki-pro.com） */
 (function () {
   var html = document.documentElement;
@@ -24,18 +27,55 @@
     });
   });
 
-  /* 画面に入ったら少し浮いて出る（1回だけ） */
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) html.classList.add("rm");
+
+  /* 始まり：ボールが台北から広島へ */
+  var open = document.querySelector(".open");
+  var svg = open && open.querySelector(".omap");
+  var route = svg && svg.querySelector(".o-route");
+  var ball = svg && svg.querySelector(".ball");
+  var len = route ? route.getTotalLength() : 0;
+  var head = document.getElementById("head");
+  var wide = document.querySelector(".wide-ph");
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function frame() {
+    var vh = innerHeight;
+    if (open && !reduce) {
+      var r = open.getBoundingClientRect();
+      var p = clamp(-r.top / Math.max(1, r.height - vh));
+      var t = clamp((p - .06) / .58);
+      var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var pt = route.getPointAtLength(e * len);
+      ball.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") rotate(" + (e * 900).toFixed(0) + ") scale(" + (1 + Math.sin(e * Math.PI) * .9).toFixed(3) + ")");
+      open.style.setProperty("--p", p.toFixed(4));
+      svg.style.setProperty("--t", e.toFixed(4));
+      svg.style.setProperty("--bo", e >= 1 ? 0 : 1);
+      open.classList.toggle("arrived", e >= 1);
+      open.classList.toggle("done", p > .66);
+    }
+    if (open) head.classList.toggle("light", scrollY > open.offsetHeight - 64);
+    if (wide && !reduce) {
+      var w = wide.getBoundingClientRect();
+      var k = clamp((vh - w.top) / (vh + w.height));
+      wide.style.setProperty("--z", (1.14 - k * .14).toFixed(4));
+    }
+  }
+  if (reduce && open) { open.classList.add("arrived", "done"); }
+  var ticking = false;
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
+  addEventListener("resize", frame);
+  frame();
+
+  /* 画面に入ったら浮いて出る（1回だけ） */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll(".up").forEach(function (el) {
-      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      if (el.classList.contains("g-item")) el.style.setProperty("--k", sib);
-      io.observe(el);
-    });
+    document.querySelectorAll(".up, .o-table").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".o-row").forEach(function (el, i) { el.style.setProperty("--i", i); });
   } else {
-    document.querySelectorAll(".up").forEach(function (el) { el.classList.add("in"); });
+    document.querySelectorAll(".up, .o-table").forEach(function (el) { el.classList.add("in"); });
   }
 
   /* よくある質問 */
