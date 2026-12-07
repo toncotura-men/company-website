@@ -383,3 +383,47 @@ html:not(.nav-open) body.x-home .brand-logo { content: url("../img/logo.png"); }
 /* ---------- プログラムのカード：人の絵をカードの真ん中に（2026-10-21 オーナー指示） ---------- */
 .x-panel img { left: 0; right: 0; margin-inline: auto; bottom: 34%; height: 54%; max-width: 76%; }
 @media (hover: hover) and (pointer: fine) { .x-panel:hover img { transform: scale(1.05); } }
+
+/* ---------- 2026-12-07 作り直し（安部さん「理念が1画面に大きく映りすぎ」「数字の帯の上のオレンジの線・余白がダサい」）
+   理念：大きな縁取りの番号をやめ、パソコンは横3列で1画面に収める。数字：上の短い線・ぼかしの光・グラデーションの数字をやめ、左ぞろえの帯に ---------- */
+#philosophy.x-sec { padding: clamp(64px, 7vw, 104px) 0; }
+.x-creed-h { margin-top: clamp(48px, 6vw, 88px); font-size: clamp(26px, 2.6vw, 36px); }
+.x-creed { margin-top: clamp(24px, 2.6vw, 36px); border-bottom: 0; display: grid; grid-template-columns: 1fr; }
+.x-creed-row {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0; overflow: visible;
+  padding: 24px 0 28px; border-top: 1px solid var(--x-line);
+}
+.x-creed-row:last-child { border-bottom: 1px solid var(--x-line); }
+.x-creed-row::before, .x-creed-row::after { display: none; }
+.x-creed-row .h { display: flex; align-items: baseline; gap: 12px; }
+.x-creed-row .n { display: inline; overflow: visible; font-size: 15px; line-height: 1; letter-spacing: .02em; color: var(--x-o2); -webkit-text-stroke: 0; font-weight: 700; }
+.x-creed-row .k { display: inline; font-size: 15px; letter-spacing: .04em; color: var(--x-ink2); opacity: 1; transform: none; }
+.x-creed-row .s { margin-top: 14px; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.45; letter-spacing: .02em; opacity: 1; transform: none; }
+.x-creed-row .m { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--x-o2); }
+.x-creed-row .m i { font-style: normal; transition: transform .3s var(--x-e); }
+@media (hover: hover) and (pointer: fine) {
+  .x-creed-row:hover .s { transform: none; }
+  .x-creed-row:hover .m i { transform: translateX(6px); }
+}
+@media (min-width: 900px) {
+  .x-creed { grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--x-line); border-bottom: 1px solid var(--x-line); }
+  .x-creed-row, .x-creed-row:last-child { border: 0; padding: 32px clamp(20px, 2.4vw, 40px) 36px; }
+  .x-creed-row:first-child { padding-left: 0; }
+  .x-creed-row + .x-creed-row { border-left: 1px solid var(--x-line); }
+  .x-creed-row .s { min-height: 2.9em; }
+}
+@media (max-width: 640px) { .x-creed-row .n { font-size: 15px; } }
+.x-creed-row.fx-reveal { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .7s var(--x-e), transform .9s var(--x-e); }
+.x-creed-row.fx-reveal.fx-in, .fx-reduce .x-creed-row.fx-reveal { opacity: 1; transform: none; }
+
+.x-stats { padding: 0; }
+.x-stats::before { display: none; }
+.x-stats p { align-items: flex-start; text-align: left; padding: 28px 14px 26px; }
+.x-stats p::after { display: none; }
+.x-stats p:first-child { padding-left: 0; }
+.x-stats b { font-size: clamp(40px, 5.6vw, 84px); line-height: 1; letter-spacing: 0; background: none; color: var(--x-ink); }
+.x-stats b small { font-size: .36em; margin: 0 .12em; color: var(--x-o2); }
+.x-stats b > small:first-child { margin-left: 0; }
+.x-stats p > span { margin-top: 12px; font-size: 12px; letter-spacing: .02em; color: var(--x-ink2); }
+@media (min-width: 600px) { .x-stats p > span { font-size: 16px; letter-spacing: .02em; } }
+@media (min-width: 900px) { .x-stats p { padding: 44px clamp(24px, 3vw, 48px) 40px; } .x-stats p:first-child { padding-left: 0; } }
