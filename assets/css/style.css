@@ -28,8 +28,8 @@
   --sale: #e5484d;
 
   /* type */
-  --en: "Zen Kaku Gothic New", "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", sans-serif;
-  --jp: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", sans-serif;
+  --en: "IBM Plex Sans", "IBM Plex Sans JP", "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", sans-serif;
+  --jp: "IBM Plex Sans", "IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", sans-serif;
   --mincho: "Shippori Mincho B1", "Noto Serif JP", serif;
   --disp: var(--en);
 
@@ -1127,3 +1127,6 @@ p, li, dd { text-wrap: pretty; }
 /* 言葉の途中で改行しない（2026-11-03 オーナー指示「改行おかしいところ全部直して」）。
    本文には言葉の区切りごとに見えない区切り（U+200B）が入っている。そこと空白・句読点でだけ改行する。長すぎる語だけははみ出さないよう折る */
 body { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 2026-12-07 安部さんが書体の見本から H（IBM Plex Sans JP／英数字 IBM Plex Sans）を選んだ。ボタン（btn2.css は3サイト共通）も PUMPS ではこの書体に */
+:is(a, button).kb.kb.kb.kb.kb { font-family: var(--jp); }
