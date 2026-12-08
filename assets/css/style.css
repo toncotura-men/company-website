@@ -10,8 +10,8 @@
   --ink-2: #141a2e;
   --ink-3: #1f2742;
   --text: #11131c;
-  --text-2: #4d5265;
-  --text-3: #858a9c;
+  --text-2: #262a36;
+  --text-3: #4d5265;
   --paper: #ffffff;
   --paper-2: #f4f4f6;
   --paper-3: #ebebef;
@@ -22,8 +22,8 @@
   --violet-soft: #ffa94d;     /* accent on dark */
   --violet-tint: #fff1e6;
   --on-dark: #ffffff;
-  --on-dark-2: rgba(255, 255, 255, .72);
-  --on-dark-3: rgba(255, 255, 255, .5);
+  --on-dark-2: rgba(255, 255, 255, .94);
+  --on-dark-3: rgba(255, 255, 255, .8);
   --line-dark: rgba(255, 255, 255, .12);
   --sale: #e5484d;
 
@@ -1143,3 +1143,6 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 .bighead .jp::before, .sec-head .en::before { display: none; }
 .sec-head h2 { margin-top: 0; }
 .price-card h3 { margin-top: 0; }
+
+/* 2026-12-08 安部さん「このグレーの微妙な AI 感丸出しのこれほんまにやめて」：説明文の薄い灰色をやめ、濃い色・太さ 500 に */
+p, li, .lead, .hero-lead, .cls-copy, .mvv-body, .sec-head p { font-weight: 500; }

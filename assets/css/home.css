@@ -8,8 +8,8 @@ body.x-home {
   --x-bg: #141826;
   --x-bg2: #1b2030;
   --x-ink: #f4f2ee;
-  --x-ink2: rgba(244, 242, 238, .68);
-  --x-ink3: rgba(244, 242, 238, .42);
+  --x-ink2: rgba(244, 242, 238, .94);
+  --x-ink3: rgba(244, 242, 238, .8);
   --x-line: rgba(255, 255, 255, .1);
   --x-o: #e8590c;
   --x-o2: #ff7a2e;
@@ -293,8 +293,8 @@ html:not(.nav-open) body.x-home .brand-logo { content: url("../img/logo.png"); }
 .x-light {
   --x-bg: #f6f4f0;
   --x-ink: #161a26;
-  --x-ink2: rgba(22, 26, 38, .74);
-  --x-ink3: rgba(22, 26, 38, .62);
+  --x-ink2: #262a36;
+  --x-ink3: #4d5265;
   --x-line: rgba(22, 26, 38, .12);
   --x-o2: #c2410c;
   background: var(--x-bg); color: var(--x-ink);
@@ -433,3 +433,5 @@ html:not(.nav-open) body.x-home .brand-logo { content: url("../img/logo.png"); }
   .x-stats p > span { margin-top: 12px; font-size: 19px; }
 }
 .x-stats .nw { white-space: nowrap; }
+
+.x-p, .x-note, .x-hero-lead { font-weight: 500; }
