@@ -4,7 +4,10 @@ prompt=$(python3 -c 'import json,sys
 try: print(json.load(sys.stdin).get("prompt",""))
 except Exception: pass' 2>/dev/null)
 [ -n "$prompt" ] || exit 0
-if echo "$prompt" | grep -qiE 'unslop' || { echo "$prompt" | grep -qiE 'ホームページ|ＨＰ|HP|LP|ランディング|サイト|アプリ|画面|ページ|UI|デザイン|見た目|ダッシュボード|バナー' && echo "$prompt" | grep -qiE '作|直|リニューアル|良く|よく|整え|改善|かっこ|ダサ|きれい|綺麗|AIっぽ|仕上げ'; }; then
-  echo "ホームページ・LP・アプリ・サイト・画面を作る／直す依頼です。.claude/skills/unslop/SKILL.md（AIっぽい見た目をなくすスキル）を読み、点検（references/signs.md）と9つの仕上げ（余白→色→アイコン→文言→文字→配置→細部→絵→動き）を必ず通してから渡すこと。ただし CLAUDE.md と homepage-seisaku のオーナーの決まり（日本語・本物の写真だけ・黒背景にしない・角の丸み・書体・決めた動き）が unslop より優先。方向性の確認で止まらず、1回目から仕上げて出す。"
+if echo "$prompt" | grep -qiE 'unslop|書体|フォント|文言|見出し' || { echo "$prompt" | grep -qiE 'ホームページ|ＨＰ|HP|LP|ランディング|サイト|アプリ|画面|ページ|UI|デザイン|見た目|ダッシュボード|バナー' && echo "$prompt" | grep -qiE '作|直|リニューアル|良く|よく|整え|改善|かっこ|ダサ|きれい|綺麗|AIっぽ|仕上げ|当て|適用'; }; then
+  if echo "$prompt" | grep -qiE '直|ダサ|整え|改善|リニューアル|良く|よく|当て|適用' && ! echo "$prompt" | grep -qiE '作って|作成|新しく'; then
+    echo "今ある画面を直す依頼の可能性があります。.claude/skills/nihongo-gamen/SKILL.md の「「直して」と言われた時は、直す前に質問する」に従い、コードを触る前に、今の画面を調べてから押すだけの回答欄（AskUserQuestion）で、どの画面・書体・直す範囲・変えたくない所を聞くこと（最大2回、依頼文で答えている項目は聞かない）。ただし、この会話で直して渡した物への指摘なら、聞かずにすぐ直す。"
+  fi
+  echo "ホームページ・LP・アプリ・サイト・画面を作る／直す依頼です。.claude/skills/unslop/SKILL.md（AIっぽい見た目をなくすスキル）を読み、点検（references/signs.md）と9つの仕上げ（余白→色→アイコン→文言→文字→配置→細部→絵→動き）を必ず通してから渡すこと。ただし CLAUDE.md と homepage-seisaku のオーナーの決まり（日本語・本物の写真だけ・黒背景にしない・角の丸み・書体・決めた動き）が unslop より優先。方向性の確認で止まらず、1回目から仕上げて出す。あわせて .claude/skills/nihongo-gamen/SKILL.md（日本語の画面の決まり：書体12個から安部さんに選んでもらう・見出しを文節で折る・行間と字間・AIっぽい並びを崩す・言葉と表記をそろえる）を読み、references の moji.md・kata.md・kotoba.md を全部通してから渡すこと。書体は勝手に決めず、作る時も直す時も、SKILL.md の「書体は毎回、見本を見せて」に従い、その画面の文で scripts/mihon.mjs の見本画像を作って見せ、押すだけの回答欄で選んでもらう（依頼文で記号が決まっていれば聞かない）。"
 fi
 exit 0
