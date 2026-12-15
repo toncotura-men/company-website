@@ -35,11 +35,14 @@ jobs:
           # so no manual Settings → Pages change is required.
           enablement: true
 
+      # Claude の設定（.claude）は公開しない（2026-12-15。スキル約40MBで公開が重くなり失敗した）
+      - name: Copy site files
+        run: rsync -a --exclude .git --exclude .github --exclude .claude ./ _site/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Serve the repository root as the static site
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
