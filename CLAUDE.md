@@ -16,6 +16,7 @@
   中身は main に入ると GitHub Pages（toncotura-men.github.io/company-website/）に自動公開され、haki-pro.com（リポジトリ haki-pro-website の vercel.json）がそれを取り込んで表示する
 - github.io の住所で開いた人は、各ページの head の小さなスクリプトで haki-pro.com の同じページへ移る（haki-pro.com 経由では動かない）。新しいページを作ったら同じスクリプトを入れる
 - `CNAME` の pumps.haki-pro.com は使わない（DNS に記録がない）。オーナーには haki-pro.com の住所で案内する
+- 公開（`.github/workflows/deploy.yml`）では `.claude` フォルダを外している（2026-12-15。スキル約40MBが公開物に入り、公開が「すべてのジョブが失敗」になった）。公開しない大きなフォルダを足したら同じように外す
 - クラウドの作業環境からは本番サイトに直接つながらない。開けるかの確認は GitHub Actions 上で curl する
 
 ## ヘッダー（2026-10-20 オーナー指示）
