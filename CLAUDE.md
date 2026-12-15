@@ -70,7 +70,7 @@
 ## Taste Skill と Impeccable（2026-12-15 安部さん「サイトとか作ってって言ったら勝手に使えるようにしといて」）
 
 - `.claude/skills/design-taste-frontend/`（Taste Skill 2.5.1、tasteskill.dev）と `.claude/skills/impeccable/`（Impeccable 4.13.1、impeccable.style、Apache-2.0）。どちらも pumps-tracker-v2 と同じ中身・改変なし（直すときは3つとも同じに）
-- 画面の依頼ではフック `.claude/hooks/unslop.sh` が自動で知らせる：Taste Skill の作法で組み、渡す前に Impeccable の audit・critique・polish で点検。Impeccable の本体の道具はクラウドでは動かさず、reference を直接読む（`scripts/bin/` はコミットしない）
+- **サイトだけでなく資料・アプリ・PDF・チラシ・表・図・画像など成果物は基本全部で使う。動画では使わない**（2026-12-15 安部さん指示）。フック `.claude/hooks/unslop.sh` が自動で知らせる：Taste Skill の作法で組み、渡す前に Impeccable の audit・critique・polish で点検。Impeccable の本体の道具はクラウドでは動かさず、reference を直接読む（`scripts/bin/` はコミットしない）
 - どちらも英語。このメモの安部さんの決まり（日本語・書体・アイコンを入れない・本物の写真だけ・角の丸み・unslop）が優先。確認で止まらず1回目から仕上げて出す
 
 ## 作業の振り分け mod（2026-10-24 オーナー指示）
