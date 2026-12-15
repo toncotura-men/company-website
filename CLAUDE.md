@@ -67,6 +67,12 @@
 - このメモのオーナーの決まり（日本語・書体・角の丸み・ボタン・改行・オレンジ・アイコンを入れない など）が unslop より優先。unslop の「方向性を確認して止まる」は行わず、1回目から仕上げて出す
 - 元は pumps-tracker-v2 の同じフォルダ。直すときは3つのリポジトリすべてを同じ中身にする
 
+## Taste Skill と Impeccable（2026-12-15 安部さん「サイトとか作ってって言ったら勝手に使えるようにしといて」）
+
+- `.claude/skills/design-taste-frontend/`（Taste Skill 2.5.1、tasteskill.dev）と `.claude/skills/impeccable/`（Impeccable 4.13.1、impeccable.style、Apache-2.0）。どちらも pumps-tracker-v2 と同じ中身・改変なし（直すときは3つとも同じに）
+- 画面の依頼ではフック `.claude/hooks/unslop.sh` が自動で知らせる：Taste Skill の作法で組み、渡す前に Impeccable の audit・critique・polish で点検。Impeccable の本体の道具はクラウドでは動かさず、reference を直接読む（`scripts/bin/` はコミットしない）
+- どちらも英語。このメモの安部さんの決まり（日本語・書体・アイコンを入れない・本物の写真だけ・角の丸み・unslop）が優先。確認で止まらず1回目から仕上げて出す
+
 ## 作業の振り分け mod（2026-10-24 オーナー指示）
 
 - `.claude/skills/model-router/`：頼まれた文を Haiku が判定し、簡単→Haiku の助手、ふつう→Sonnet の助手、難しい→Opus が自分で作業する。置くだけで毎回自動で入る

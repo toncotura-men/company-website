@@ -9,5 +9,6 @@ if echo "$prompt" | grep -qiE 'unslop|書体|フォント|文言|見出し' || {
     echo "今ある画面を直す依頼の可能性があります。.claude/skills/nihongo-gamen/SKILL.md の「「直して」と言われた時は、直す前に質問する」に従い、コードを触る前に、今の画面を調べてから押すだけの回答欄（AskUserQuestion）で、どの画面・書体・直す範囲・変えたくない所を聞くこと（最大2回、依頼文で答えている項目は聞かない）。ただし、この会話で直して渡した物への指摘なら、聞かずにすぐ直す。"
   fi
   echo "ホームページ・LP・アプリ・サイト・画面を作る／直す依頼です。.claude/skills/unslop/SKILL.md（AIっぽい見た目をなくすスキル）を読み、点検（references/signs.md）と9つの仕上げ（余白→色→アイコン→文言→文字→配置→細部→絵→動き）を必ず通してから渡すこと。ただし CLAUDE.md と homepage-seisaku のオーナーの決まり（日本語・本物の写真だけ・黒背景にしない・角の丸み・書体・決めた動き）が unslop より優先。方向性の確認で止まらず、1回目から仕上げて出す。あわせて .claude/skills/nihongo-gamen/SKILL.md（日本語の画面の決まり：書体12個から安部さんに選んでもらう・見出しを文節で折る・行間と字間・AIっぽい並びを崩す・言葉と表記をそろえる）を読み、references の moji.md・kata.md・kotoba.md を全部通してから渡すこと。書体は勝手に決めず、作る時も直す時も、SKILL.md の「書体は毎回、見本を見せて」に従い、その画面の文で scripts/mihon.mjs の見本画像を作って見せ、押すだけの回答欄で選んでもらう（依頼文で記号が決まっていれば聞かない）。"
+  echo "作る時も直す時も、.claude/skills/design-taste-frontend/SKILL.md（Taste Skill：ありきたりでないデザインの作法）を読んでその作法で組み、渡す前に .claude/skills/impeccable/SKILL.md（Impeccable）の audit・critique・polish の考え方で点検して直すこと。impeccable の本体の道具（launcher）は動かさず、SKILL.md の「Launcher unavailable」の手順どおり reference を直接読む。どちらも英語なので、安部さんへの報告は日本語。CLAUDE.md の安部さんの決まり（日本語・書体・アイコンを使わない・黒背景にしない・本物の写真だけ・角の丸み・nihongo-gamen・unslop）が優先し、確認で止まらず1回目から仕上げて出す。"
 fi
 exit 0
