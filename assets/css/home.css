@@ -435,3 +435,6 @@ html:not(.nav-open) body.x-home .brand-logo { content: url("../img/logo.png"); }
 .x-stats .nw { white-space: nowrap; }
 
 .x-p, .x-note, .x-hero-lead { font-weight: 500; }
+
+/* 理念の下：覇氣 五か条へのリンク */
+.x-creed-more { margin-top: 32px; }
