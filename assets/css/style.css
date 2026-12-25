@@ -1146,3 +1146,21 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* 2026-12-08 安部さん「このグレーの微妙な AI 感丸出しのこれほんまにやめて」：説明文の薄い灰色をやめ、濃い色・太さ 500 に */
 p, li, .lead, .hero-lead, .cls-copy, .mvv-body, .sec-head p { font-weight: 500; }
+
+/* 覇氣 五か条（理念ページ。2026-12-25 安部さんの原稿どおり、縦書き・ふりがな付き・題字は朱色） */
+.creed5 { padding: clamp(72px, 6.2vw, 96px) 0; background: #faf8f4; }
+.creed5-sheet {
+  --fs: clamp(19.5px, min(6.3vw, 4vh), 40px); --pitch: 2.35em;
+  writing-mode: vertical-rl; width: max-content; margin: 0 auto;
+  font-family: var(--mincho); font-weight: 800; font-size: var(--fs); line-height: 1; letter-spacing: .06em; white-space: nowrap; color: var(--text);
+}
+.creed5-sheet.reveal { opacity: 1; transform: none; }
+.creed5-sheet h2, .creed5-sheet li { font: inherit; line-height: var(--pitch); letter-spacing: inherit; clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--ease-io) calc(var(--n, 0) * .22s); }
+.creed5-sheet.in h2, .creed5-sheet.in li { clip-path: inset(0); }
+.creed5-sheet h2 { margin: 0; color: #a02c1e; }
+.creed5-sheet h2 .sp { display: inline-block; inline-size: .3em; }
+.creed5-sheet ol { list-style: none; margin: 0; padding: .45em 0 0; }
+.creed5-sheet .ichi { margin-inline-end: .35em; }
+.creed5-sheet rt { font-family: var(--jp); font-weight: 500; font-size: max(.32em, 10px); letter-spacing: 0; }
+@media (min-width: 900px) { .creed5-sheet { --pitch: 2.9em; } }
+@media (prefers-reduced-motion: reduce) { .creed5-sheet h2, .creed5-sheet li { clip-path: none; transition: none; } }
